@@ -11,7 +11,7 @@ def main():
     net=NumpyUNet(seed=0)
     shapes={k:list(v) for k,v in net.forward(Xtr[0]).items() if k!="features"}
     Ftr=net.features(Xtr); Fte=net.features(Xte)
-    readout=LogisticReadout(Ftr.shape[1]+1).fit(Ftr,Xtr,Ytr)
+    readout=LogisticReadout(Ftr.shape[1]+1).fit(Ftr,Xtr,Ytr,epochs=400,lr=1.0)
     prob=readout.predict_proba(Fte,Xte); pred=prob>0.5
     # threshold baseline tuned on train only
     best_t,best_d=0.5,-1

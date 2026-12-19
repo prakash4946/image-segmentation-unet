@@ -52,8 +52,8 @@ python -m unittest discover -s tests -v
     ]
   },
   "model": "numpy U-Net forward (fixed random conv features) + trained logistic readout",
-  "test_dice": 0.9628,
-  "test_iou": 0.9302,
+  "test_dice": 0.9969,
+  "test_iou": 0.9938,
   "threshold_baseline_t": 0.575,
   "threshold_baseline_test_dice": 0.9963,
   "foreground_fraction_test": 0.1494
