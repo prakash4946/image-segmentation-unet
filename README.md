@@ -52,11 +52,19 @@ python -m unittest discover -s tests -v
     ]
   },
   "model": "numpy U-Net forward (fixed random conv features) + trained logistic readout",
-  "test_dice": 0.9969,
-  "test_iou": 0.9938,
+  "test_dice": 0.9985,
+  "test_iou": 0.997,
   "threshold_baseline_t": 0.575,
   "threshold_baseline_test_dice": 0.9963,
-  "foreground_fraction_test": 0.1494
+  "foreground_fraction_test": 0.1494,
+  "chosen_threshold_from_train": 0.75,
+  "per_image_test_scores": {
+    "dice_min": 0.9888,
+    "dice_p10": 0.9945,
+    "dice_median": 1.0,
+    "iou_min": 0.9778,
+    "iou_median": 1.0
+  }
 }
 ```
 

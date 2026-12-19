@@ -88,3 +88,25 @@ class LogisticReadout:
         X=(self._design(feats,images)-self.mu)/self.sd
         p=1/(1+np.exp(-(X@self.w+self.b)))
         return p.reshape(images.shape)
+
+def threshold_sweep(probs, masks, thresholds=None):
+    """Mean Dice at each threshold — for choosing an operating point
+    on TRAIN/validation data only, never on the test set."""
+    if thresholds is None: thresholds=np.linspace(0.1,0.9,17)
+    rows=[]
+    for t in thresholds:
+        dice=np.mean([dice_score(probs[i]>t,masks[i]) for i in range(len(masks))])
+        rows.append((float(t),float(dice)))
+    return rows
+
+def best_threshold(probs, masks):
+    rows=threshold_sweep(probs,masks)
+    return max(rows,key=lambda r:r[1])
+
+def per_image_scores(pred, masks):
+    """Distribution of per-image Dice/IoU (mean alone hides failures)."""
+    dice=np.array([dice_score(pred[i],masks[i]) for i in range(len(masks))])
+    iou=np.array([iou_score(pred[i],masks[i]) for i in range(len(masks))])
+    return {"dice_min":round(float(dice.min()),4),"dice_p10":round(float(np.percentile(dice,10)),4),
+            "dice_median":round(float(np.median(dice)),4),
+            "iou_min":round(float(iou.min()),4),"iou_median":round(float(np.median(iou)),4)}
