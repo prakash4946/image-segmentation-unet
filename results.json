@@ -1,0 +1,33 @@
+{
+  "dataset": "synthetic 32x32 shape masks (circles/rectangles), not real imagery",
+  "train_images": 200,
+  "test_images": 80,
+  "stage_shapes": {
+    "skip1": [
+      8,
+      32,
+      32
+    ],
+    "skip2": [
+      16,
+      16,
+      16
+    ],
+    "bottleneck": [
+      16,
+      8,
+      8
+    ],
+    "decoder2": [
+      16,
+      16,
+      16
+    ]
+  },
+  "model": "numpy U-Net forward (fixed random conv features) + trained logistic readout",
+  "test_dice": 0.9628,
+  "test_iou": 0.9302,
+  "threshold_baseline_t": 0.575,
+  "threshold_baseline_test_dice": 0.9963,
+  "foreground_fraction_test": 0.1494
+}
